@@ -1,13 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { useCart } from '../CartContext';
-import logo from '../assets/logo.svg';
-import './Navbar.css';
+import React from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "../CartContext";
+import logo from "../assets/logo.svg";
+import "./Navbar.css";
 
 function Navbar({ signOut, user, onSignInClick }) {
-  const displayName = user?.signInDetails?.loginId || user?.username || 'User';
+  const displayName = user?.signInDetails?.loginId || user?.username || "User";
   const { cartCount } = useCart();
-  
+
   return (
     <nav className="navbar">
       <div className="nav-brand">
@@ -25,21 +25,25 @@ function Navbar({ signOut, user, onSignInClick }) {
         <Link to="/orders">📦 Orders</Link>
       </div>
       <div className="nav-right">
-        <a 
-          href="https://www.awswithchetan.com" 
-          target="_blank" 
+        <a
+          href="https://www.devopsacademy.ca"
+          target="_blank"
           rel="noopener noreferrer"
           className="website-link"
         >
-          🌐 awswithchetan.com
+          🌐 devopsacademy.ca
         </a>
         {user ? (
           <div className="user-info">
             <span className="user-name">{displayName}</span>
-            <button onClick={signOut} className="signout-btn">Sign Out</button>
+            <button onClick={signOut} className="signout-btn">
+              Sign Out
+            </button>
           </div>
         ) : (
-          <button onClick={onSignInClick} className="signout-btn">Sign In</button>
+          <button onClick={onSignInClick} className="signout-btn">
+            Sign In
+          </button>
         )}
       </div>
     </nav>
